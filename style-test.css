@@ -1,0 +1,403 @@
+/* === Global Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === Body & Background === */
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: #0d0d0d;
+  color: #f0f0f0;
+}
+
+/* Toggle button: fixed top-left, glass look, accessible focus */
+#toggle-bg {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  /* above canvases (they're -1) */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(135deg, rgba(255, 0, 170, 0.08), rgba(0, 240, 255, 0.06));
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(6px) saturate(120%);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 8px rgba(0, 240, 255, 0.04);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.25s ease, color 0.25s ease;
+}
+
+/* Slight "press" feel */
+#toggle-bg:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+/* Icon inside the button */
+#toggle-bg .icon {
+  font-size: 1.05rem;
+  transition: transform 0.36s cubic-bezier(.2, .9, .2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Active/toggled visual variant */
+#toggle-bg.active {
+  background: linear-gradient(135deg, rgba(255, 0, 170, 0.95), rgba(0, 240, 255, 0.95));
+  color: #0d0d0d;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 26px rgba(255, 0, 170, 0.18);
+  transform: scale(1.03);
+}
+
+/* Label visibility & spacing (if you add a label span) */
+#toggle-bg .label {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Make sure canvas stays behind everything */
+#bg-canvas,
+#blood-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  /* always behind content */
+  transition: opacity 0.8s ease;
+}
+
+#bg-canvas {
+  opacity: 1;
+  /* comet background starts visible */
+}
+
+#blood-canvas {
+  opacity: 0;
+  /* blood background hidden initially */
+}
+
+/* === Greeting === */
+.greeting {
+  text-align: center;
+  margin: 40px 0;
+}
+
+/* Base greeting style */
+.theme-comet #greeting-phrase {
+    font-size: 2.5rem;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 15px #ff00aa, 0 0 30px #ff00aa;
+    opacity: 0;
+}
+.theme-blood #greeting-phrase {
+  font-size: 2.5rem;
+  text-align: center;
+  color: red;
+  text-shadow: 0 0 15px #fff, 0 0 20px #fff;
+  opacity: 0;
+}
+
+/* Option 1: Fade In */
+.fade-in {
+    animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Option 2: Flicker */
+.flicker {
+    opacity: 1;
+    animation: flicker 2.5s linear forwards;
+}
+
+@keyframes flicker {
+
+    0%,
+    18%,
+    22%,
+    25%,
+    53%,
+    57%,
+    100% {
+        opacity: 1;
+    }
+
+    20%,
+    24%,
+    55% {
+        opacity: 0;
+    }
+}
+
+/* Option 3: Scale In */
+.scale-in {
+    animation: scaleIn 1.5s ease forwards;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(10px);
+        /* start smaller */
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        /* full size */
+    }
+}
+
+/* === Task List === */
+.routine-tasks {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.task-list {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.theme-comet .task-item a {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border: 2px solid #00f0ff;
+  background: rgba(0, 240, 255, 0.7);
+  border-radius: 12px;
+  transition: all 0.3s ease, transform 0.25s ease;
+}
+.theme-blood .task-item a {
+  display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border: 2px solid #ff1e00;
+    background: rgba(255, 30, 0, 0.724);
+    border-radius: 12px;
+    transition: all 0.3s ease, transform 0.25s ease;
+}
+
+.theme-comet .task-item a:hover {
+  background: #00f0ff;
+  color: #0d0d0d;
+  box-shadow: 0 0 20px #00f0ff, 0 0 20px #00f0ff;
+  transform: scale(1.1);
+}
+.theme-blood .task-item a:hover {
+  background: #ff1e00;
+  box-shadow: 0 0 20px #ff1e00, 0 0 20px #ff1e00;
+  transform: scale(1.1);
+}
+
+/* Add button styling */
+#add-task {
+  color: #aaa;
+  cursor: pointer;
+  padding: 20px;
+  border: 2px dashed #444;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.theme-comet #add-task:hover {
+  border-color: #00f0ff;
+  color: #00f0ff;
+  box-shadow: 0 0 10px #00f0ff;
+}
+.theme-blood #add-task:hover {
+  border-color: #ff1e00;
+  color: #ff1e00;
+  box-shadow: 0 0 10px #ff1e00;
+}
+
+#add-task i {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+#add-task:hover i {
+  transform: scale(1.3) rotate(90deg);
+}
+
+/* === Task Action Buttons (edit/delete) === */
+.task-actions {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.theme-comet .task-actions button {
+  background: transparent;
+  border: 1px solid #ff00aa;
+  color: #ff00aa;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+.theme-blood .task-actions button {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.theme-comet .task-actions button:hover {
+  background: #ff00aa;
+  color: #0d0d0d;
+  box-shadow: 0 0 10px #ff00aa, 0 0 20px #ff00aa;
+}
+.theme-blood .task-actions button:hover {
+  background: #fff;
+  color: #0d0d0d;
+  box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+}
+
+/* Dragging effect */
+.dragging {
+  opacity: 0.5;
+  transform: scale(1.05);
+}
+
+/* === SIM Card Section === */
+.mobile {
+  text-align: center;
+  margin: 40px 0;
+}
+
+.mobile h2 {
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+#sim-card {
+  font-size: 1.2rem;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  background: #222;
+  color: #ff0044;
+  box-shadow: 0 0 8px #ff0044;
+  transition: all 0.3s ease-in-out;
+}
+
+#sim-card.sim-on {
+  background: #00ff88;
+  color: #0d0d0d;
+  box-shadow: 0 0 15px #00ff88, 0 0 30px #00ff88;
+}
+
+/* === FAQ Section === */
+.theme-comet .biobank-fact {
+  text-align: center;
+  margin: 40px auto;
+  max-width: 600px;
+  padding: 20px;
+  border: 2px solid rgb(160, 32, 240);
+  background: rgba(160, 32, 240, 0.7);
+  border-radius: 12px;
+}
+.theme-blood .biobank-fact {
+  text-align: center;
+  margin: 40px auto;
+  max-width: 600px;
+  padding: 20px;
+  border: 2px solid #ff1e00;
+  background: rgba(255, 30, 0, 0.7);
+  border-radius: 12px;
+}
+
+.biobank-fact h2 {
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+.biobank-fact h3 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+.biobank-fact p {
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.fade {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.show {
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.theme-comet #new-faq {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #00f0ff;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #00f0ff, 0 0 20px rgba(0, 240, 255, 0.6);
+}
+.theme-blood #new-faq {
+  margin-top: 15px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-family: 'Orbitron', sans-serif;
+  color: #fff;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #fff, 0 0 20px rgba(255, 255, 255, 0.7);
+}
+
+.theme-comet #new-faq:hover {
+    background: #00f0ff;
+    color: #0d0d0d;
+    box-shadow: 0 0 15px #00f0ff, 0 0 30px #00f0ff;
+}
+.theme-blood #new-faq:hover {
+  background: #fff;
+  color: #0d0d0d;
+  box-shadow: 0 0 15px #fff, 0 0 30px #fff;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style-test.css">
+    <title>Dashboard</title>
+    <script src="https://kit.fontawesome.com/dae750f16f.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+</head>
+<body class="theme-comet">
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="blood-canvas"></canvas>
+
+    <button id="toggle-bg" aria-pressed="false" title="Byt bakgrund">
+        <span class="icon"><i class="fa-solid fa-shuffle"></i></span>
+        <span class="label">Byt bakgrund</span>
+    </button>
+
+    <section class="greeting">
+        <h1 id="greeting-phrase"></h1>
+
+    </section>
+    <section class="routine-tasks">
+        <ul class="task-list">
+            <!-- <li class="task-item">
+                <a href="https://example.com/task1" class="task-link"></a>
+            </li> -->
+            
+            <li id="add-task">
+                <i class="fa-solid fa-plus fa-2x"></i>
+            </li>
+
+        </ul>
+    </section>
+
+    <section class="mobile">
+        <h2>SIM-kort</h2>
+        <div id="sim-card-container">
+            <button class="sim-off" id="sim-card">SIM: AV</button>
+        </div>
+    </section>
+
+    <section class="biobank-fact">
+        <h2>Random FAQ från Biobank Sverige</h2>
+        <h3 class="show"></h3>
+        <p class="show"></p>
+        <button id="new-faq">Ny fråga</button>
+    </section>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
